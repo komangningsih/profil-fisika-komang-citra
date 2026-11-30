@@ -5,6 +5,7 @@ import {
   ArrowLeft,
   ArrowRight,
   Check,
+  Loader2,
   CheckCircle2,
   ClipboardCheck,
   Info,
@@ -32,6 +33,7 @@ export default function QuizRunner({ quiz, material }) {
   const [answers, setAnswers] = useState({})
   const [error, setError] = useState('')
   const [result, setResult] = useState(null)
+  const [submitting, setSubmitting] = useState(false)
   const formTopRef = useRef(null)
 
   const scorable = useMemo(
@@ -48,7 +50,7 @@ export default function QuizRunner({ quiz, material }) {
     setError('')
   }
 
-  const submit = (event) => {
+  const submit = async (event) => {
     event.preventDefault()
     if (!name.trim()) {
       setError('Tulis namamu terlebih dahulu agar jawaban dapat dicatat.')
@@ -67,17 +69,24 @@ export default function QuizRunner({ quiz, material }) {
     }
 
     const score = scoreQuiz(quiz, answers)
-    const record = addResponse({
-      quiz_id: quiz.id,
-      quiz_title: quiz.title,
-      material_id: quiz.material_id || '',
-      student_name: name.trim(),
-      answers,
-      ...score,
-    })
-    setResult({ ...score, response_id: record?.id, submitted_at: record?.submitted_at })
+    setSubmitting(true)
     setError('')
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    try {
+      const record = await addResponse({
+        quiz_id: quiz.id,
+        quiz_title: quiz.title,
+        material_id: quiz.material_id || '',
+        student_name: name.trim(),
+        answers,
+        ...score,
+      })
+      setResult({ ...score, response_id: record?.id, submitted_at: record?.submitted_at })
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    } catch (submitError) {
+      setError(submitError.message || 'Gagal mengirim jawaban. Coba lagi.')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   const retry = () => {
@@ -246,9 +255,13 @@ export default function QuizRunner({ quiz, material }) {
               {scorable.length} soal dinilai otomatis
             </p>
           </div>
-          <button type="submit" className="btn btn-primary">
-            <Send className="h-4 w-4" />
-            Kumpulkan jawaban
+          <button type="submit" className="btn btn-primary" disabled={submitting}>
+            {submitting ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <Send className="h-4 w-4" />
+            )}
+            {submitting ? 'Mengirim…' : 'Kumpulkan jawaban'}
           </button>
         </div>
       </div>

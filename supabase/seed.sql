@@ -1,0 +1,277 @@
+-- ============================================================
+-- Fisika by Komang Citra — data contoh untuk Supabase
+-- Dibuat otomatis oleh scripts/generate-supabase-seed.mjs
+-- Jalankan setelah supabase/schema.sql.
+-- ============================================================
+
+insert into public.materials (
+  id, title, slug, category, simulation_type, excerpt, content_markdown,
+  read_minutes, display_order, created_at, updated_at
+)
+values
+(
+  $physics$mat-newton-1$physics$,
+  $physics$Hukum I Newton: Benda Malas Berubah$physics$,
+  $physics$hukum-i-newton$physics$,
+  $physics$Mekanika$physics$,
+  null,
+  $physics$Kenapa badanmu terdorong ke depan saat bus mengerem mendadak? Jawabannya ada pada inersia — kecenderungan benda untuk mempertahankan keadaannya.$physics$,
+  $physics$## Bunyi Hukum I Newton
+
+> **"Jika resultan gaya yang bekerja pada suatu benda sama dengan nol, maka benda yang diam akan tetap diam dan benda yang bergerak akan terus bergerak dengan kecepatan konstan."**
+
+Secara matematis, Hukum I Newton dituliskan sebagai:
+
+$$\sum \vec{F} = 0 \quad \Longrightarrow \quad \vec{v} = \text{konstan}$$
+
+Artinya, selama tidak ada resultan gaya, keadaan gerak benda tidak akan berubah. Benda tidak "malas" dalam arti harfiah — ia hanya **mempertahankan keadaan geraknya**. Sifat ini disebut **inersia** (kelembaman).
+
+## Memahami Inersia
+
+Inersia bergantung pada massa. Semakin besar massa suatu benda, semakin besar kecenderungannya untuk mempertahankan keadaan gerak. Itulah sebabnya mendorong lemari jauh lebih sulit daripada mendorong kursi, meskipun keduanya berada di lantai yang sama.
+
+| Besaran | Peran dalam inersia |
+| --- | --- |
+| Massa ($m$) | Ukuran kelembaman benda |
+| Kecepatan ($\vec{v}$) | Tetap jika $\sum \vec{F} = 0$ |
+| Resultan gaya ($\sum \vec{F}$) | Penyebab perubahan keadaan gerak |
+
+## Inersia di sekitar kita
+
+- **Penumpang bus** terdorong ke depan ketika bus mengerem mendadak, karena tubuh masih mempertahankan kecepatan gerak sebelumnya.
+- **Koin di atas kertas** tetap di tempatnya ketika kertas ditarik cepat, sebab gaya gesek yang bekerja terlalu singkat untuk mengubah keadaan gerak koin secara signifikan.
+- **Kendaraan di jalan lurus** membutuhkan gaya untuk berbelok — tanpa gaya, kendaraan akan terus melaju lurus.
+- **Debu yang menempel pada karpet** terlepas saat karpet dipukul, karena debu cenderung tetap diam.
+
+## Percobaan sederhana: koin dan kertas
+
+1. Letakkan koin di atas selembar kertas yang menutupi mulut gelas.
+2. Tarik kertas dengan cepat secara horizontal.
+3. Amati apa yang terjadi pada koin.
+
+Koin akan jatuh ke dalam gelas. Kertas bergerak cepat, tetapi koin memiliki kecenderungan mempertahankan posisinya karena inersia. Gaya gesek antara koin dan kertas bekerja sangat singkat sehingga perubahan kecepatan koin kecil.
+
+> **Miskonsepsi umum:** "Benda bergerak berarti selalu ada gaya yang mendorongnya." Tidak selalu. Benda dapat bergerak dengan kecepatan konstan tanpa resultan gaya. Gaya diperlukan untuk *mengubah* gerak, bukan untuk *mempertahankan* gerak.
+
+## Kapan Hukum I Newton berlaku?
+
+Hukum ini berlaku pada **kerangka acuan inersial**, yaitu kerangka acuan yang tidak dipercepat. Jika kamu berada di dalam bus yang tiba-tiba mengerem, kamu merasakan "gaya dorong" ke depan — padahal itu efek kerangka acuan yang dipercepat, bukan gaya sungguhan.
+
+## Ringkasan
+
+- Jika $\sum \vec{F} = 0$, benda diam tetap diam atau bergerak lurus dengan kecepatan konstan.
+- Inersia adalah kecenderungan benda mempertahankan keadaan geraknya.
+- Massa adalah ukuran inersia.
+- Gaya bukan syarat agar benda bergerak, melainkan penyebab perubahan gerak.
+
+Selanjutnya, ketika resultan gaya **tidak** nol, gerak benda dijelaskan oleh Hukum II Newton — dan kamu bisa mencobanya langsung di laboratorium virtual.$physics$,
+  6,
+  1,
+  '2026-11-09T08:00:00.000Z'::timestamptz,
+  '2026-11-09T08:00:00.000Z'::timestamptz
+),
+(
+  $physics$mat-newton-2$physics$,
+  $physics$Hukum II Newton: Rumus yang Menggerakkan Dunia$physics$,
+  $physics$hukum-ii-newton$physics$,
+  $physics$Mekanika$physics$,
+  $physics$newton-second$physics$,
+  $physics$F = m · a bukan sekadar hafalan. Ia menjelaskan mengapa truk butuh waktu lebih lama untuk berhenti dibanding sepeda — dan bagaimana gaya gesek mengubah segalanya.$physics$,
+  $physics$## Bunyi Hukum II Newton
+
+> **"Percepatan yang dialami suatu benda berbanding lurus dengan resultan gaya yang bekerja padanya dan berbanding terbalik dengan massanya."**
+
+Dalam bentuk vektor:
+
+$$\sum \vec{F} = m \cdot \vec{a}$$
+
+Atau, jika ingin mencari percepatan:
+
+$$\vec{a} = \frac{\sum \vec{F}}{m}$$
+
+Dengan:
+
+- $\sum \vec{F}$ = resultan gaya (N)
+- $m$ = massa benda (kg)
+- $\vec{a}$ = percepatan ($\text{m/s}^2$)
+
+## Memaknai rumus
+
+Hukum II Newton menyatakan dua hal sekaligus:
+
+1. **Gaya mempercepat benda.** Semakin besar resultan gaya, semakin besar percepatan.
+2. **Massa melawan percepatan.** Untuk gaya yang sama, benda bermassa lebih besar mengalami percepatan lebih kecil.
+
+| Situasi | Resultan gaya | Massa | Percepatan |
+| --- | --- | --- | --- |
+| Dua gaya sama, massa berbeda | Tetap | Lebih besar | Lebih kecil |
+| Massa sama, gaya berbeda | Lebih besar | Tetap | Lebih besar |
+| Gaya seimbang | Nol | Berapa pun | Nol |
+
+> **Catatan penting:** yang masuk ke rumus adalah **resultan gaya**, bukan satu gaya saja. Jika ada gaya dorong dan gaya gesek, kurangkan keduanya terlebih dahulu.
+
+## Gaya gesek ikut bekerja
+
+Pada permukaan horizontal, gaya normal memenuhi:
+
+$$N = m \cdot g$$
+
+Gaya gesek kinetik dihitung dengan:
+
+$$f_k = \mu_k \cdot N = \mu_k \cdot m \cdot g$$
+
+Sehingga percepatan balok yang didorong mendatar menjadi:
+
+$$a = \frac{F - \mu_k m g}{m}$$
+
+dengan $g \approx 9{,}8\ \text{m/s}^2$ (sering dibulatkan menjadi $10\ \text{m/s}^2$ untuk mempermudah perhitungan).
+
+## Contoh soal 1 — lantai licin
+
+Sebuah balok bermassa $6\ \text{kg}$ didorong dengan gaya $24\ \text{N}$ pada lantai licin. Berapa percepatannya?
+
+$$a = \frac{F}{m} = \frac{24}{6} = 4\ \text{m/s}^2$$
+
+## Contoh soal 2 — lantai kasar
+
+Balok bermassa $5\ \text{kg}$ didorong dengan gaya $30\ \text{N}$. Koefisien gesek kinetik antara balok dan lantai adalah $0{,}2$, serta $g = 10\ \text{m/s}^2$. Tentukan percepatan balok.
+
+**Langkah 1 — hitung gaya normal:**
+
+$$N = m g = 5 \cdot 10 = 50\ \text{N}$$
+
+**Langkah 2 — hitung gaya gesek:**
+
+$$f_k = \mu_k N = 0{,}2 \cdot 50 = 10\ \text{N}$$
+
+**Langkah 3 — hitung resultan gaya:**
+
+$$\sum F = F - f_k = 30 - 10 = 20\ \text{N}$$
+
+**Langkah 4 — hitung percepatan:**
+
+$$a = \frac{20}{5} = 4\ \text{m/s}^2$$
+
+## Langkah sistematis menyelesaikan soal
+
+1. Gambarkan benda dan semua gaya yang bekerja (diagram benda bebas).
+2. Tentukan arah positif, biasanya searah gerak.
+3. Uraikan gaya pada sumbu horizontal dan vertikal.
+4. Hitung resultan gaya pada arah gerak.
+5. Gunakan $\sum F = m a$ untuk mencari besaran yang ditanyakan.
+6. Periksa satuan dan kelogisan hasilnya.
+
+> **Miskonsepsi umum:** "Massa dan berat itu sama." Tidak. Massa ($m$) adalah jumlah materi dengan satuan kg dan bernilai sama di mana pun. Berat ($w = mg$) adalah gaya gravitasi dengan satuan newton dan bergantung pada percepatan gravitasi setempat.
+
+## Ringkasan
+
+- $\sum \vec{F} = m\vec{a}$ menghubungkan gaya, massa, dan percepatan.
+- Gaya gesek mengurangi resultan gaya pada arah gerak.
+- Massa mengukur kelembaman; berat adalah gaya gravitasi.
+- Percepatan selalu searah dengan resultan gaya.
+
+Gunakan **kalkulator F = m · a** di bawah untuk mencoba angka sendiri, lalu buka **Laboratorium Virtual** dan amati bagaimana perubahan massa, gaya, dan gesekan memengaruhi gerak balok secara langsung.$physics$,
+  8,
+  2,
+  '2026-11-09T08:10:00.000Z'::timestamptz,
+  '2026-11-09T08:10:00.000Z'::timestamptz
+),
+(
+  $physics$mat-newton-3$physics$,
+  $physics$Hukum III Newton: Setiap Aksi Punya Reaksi$physics$,
+  $physics$hukum-iii-newton$physics$,
+  $physics$Mekanika$physics$,
+  $physics$action-reaction$physics$,
+  $physics$Saat kamu melangkah, Bumi mendorongmu ke depan. Saat roket menyemburkan gas ke bawah, roket terdorong ke atas. Inilah pasangan gaya aksi-reaksi.$physics$,
+  $physics$## Bunyi Hukum III Newton
+
+> **"Setiap gaya aksi selalu menimbulkan gaya reaksi yang sama besar, tetapi berlawanan arah, dan bekerja pada dua benda yang berbeda."**
+
+Secara matematis:
+
+$$\vec{F}_{\text{aksi}} = -\,\vec{F}_{\text{reaksi}}$$
+
+Tanda negatif menunjukkan arah yang berlawanan, sedangkan besarnya sama:
+
+$$|\vec{F}_{\text{aksi}}| = |\vec{F}_{\text{reaksi}}|$$
+
+## Ciri-ciri pasangan aksi-reaksi
+
+- **Sama besar** — tidak ada yang lebih kuat.
+- **Berlawanan arah** — selalu segaris dan berlawanan.
+- **Bekerja pada dua benda berbeda** — ini yang paling sering terlewat.
+- **Berjenis sama** — jika aksi adalah gaya kontak, reaksinya juga gaya kontak.
+- **Muncul bersamaan** — tidak ada aksi yang mendahului reaksi.
+
+## Contoh dalam kehidupan
+
+### Berjalan
+
+Kaki mendorong tanah ke belakang (aksi). Tanah mendorong kaki ke depan (reaksi). Tanpa gesekan antara kaki dan tanah, kita akan terpeleset dan sulit berjalan.
+
+### Roket
+
+Mesin roket menyemburkan gas panas ke bawah (aksi). Gas mendorong roket ke atas (reaksi). Roket dapat bergerak di ruang hampa karena tidak memerlukan udara untuk "mendorong".
+
+### Berenang
+
+Tangan mendorong air ke belakang (aksi), air mendorong tubuh ke depan (reaksi).
+
+### Senapan
+
+Peluru didorong ke depan (aksi), senapan terdorong ke belakang atau disebut *recoil* (reaksi).
+
+## Mengapa aksi-reaksi tidak saling menghilangkan?
+
+Ini pertanyaan yang sangat penting. Dua gaya yang sama besar dan berlawanan arah biasanya saling menghilangkan jika bekerja pada **benda yang sama**. Namun pada pasangan aksi-reaksi, gaya-gaya tersebut bekerja pada **dua benda berbeda**, sehingga tidak bisa dijumlahkan sebagai resultan pada satu benda.
+
+Contoh: ketika kamu mendorong dinding, dinding mendorongmu balik. Gaya pada dinding dan gaya padamu bekerja pada dua objek berbeda. Gaya pada dirimu yang membuatmu terdorong menjauh.
+
+> **Miskonsepsi umum:** "Kalau aksi dan reaksi sama besar, bagaimana bisa ada benda yang bergerak?" Karena gaya aksi dan reaksi bekerja pada benda yang berbeda. Saat kamu berjalan, gaya reaksi dari tanah bekerja padamu, sedangkan gaya aksimu bekerja pada tanah.
+
+## Ringkasan
+
+- Aksi dan reaksi selalu berpasangan, sama besar, berlawanan arah.
+- Keduanya bekerja pada benda yang berbeda sehingga tidak saling meniadakan.
+- Hukum III Newton menjelaskan bagaimana benda dapat mendorong dirinya sendiri dengan mendorong sesuatu yang lain.
+
+Coba panel interaktif di bawah untuk melihat bagaimana pasangan gaya bekerja pada dua benda yang berbeda.$physics$,
+  6,
+  3,
+  '2026-11-09T08:20:00.000Z'::timestamptz,
+  '2026-11-09T08:20:00.000Z'::timestamptz
+)
+on conflict (id) do update set
+  title = excluded.title,
+  slug = excluded.slug,
+  category = excluded.category,
+  simulation_type = excluded.simulation_type,
+  excerpt = excluded.excerpt,
+  content_markdown = excluded.content_markdown,
+  read_minutes = excluded.read_minutes,
+  display_order = excluded.display_order,
+  updated_at = excluded.updated_at;
+
+insert into public.quizzes (id, material_id, title, description, questions, created_at)
+values
+(
+  $physics$quiz-newton-dasar$physics$,
+  $physics$mat-newton-1$physics$,
+  $physics$Kuis Hukum Newton$physics$,
+  $physics$Uji pemahamanmu tentang Hukum I, II, dan III Newton. Terdapat soal pilihan ganda, isian singkat, dan uraian.$physics$,
+  $physics$[{"id":"q1","question_type":"multiple_choice","question_text":"Sebuah buku diam di atas meja. Menurut Hukum I Newton, pernyataan yang paling tepat adalah …","options":["Gaya normal lebih besar daripada berat buku.","Resultan gaya yang bekerja pada buku sama dengan nol.","Tidak ada gaya yang bekerja pada buku.","Buku akan bergerak karena pengaruh gravitasi."],"correct_answer":"1","explanation":"Buku diam karena gaya normal dan beratnya seimbang. Resultan gaya nol, sehingga keadaan gerak buku tidak berubah."},{"id":"q2","question_type":"number","question_text":"Sebuah balok bermassa 4 kg didorong dengan gaya 20 N pada lantai licin. Berapa percepatan balok? (m/s²)","options":[],"correct_answer":"5","explanation":"a = F / m = 20 / 4 = 5 m/s²."},{"id":"q3","question_type":"multiple_choice","question_text":"Seseorang berjalan di atas tanah. Pasangan gaya aksi-reaksi yang benar adalah …","options":["Gaya kaki mendorong tanah dan gaya tanah mendorong kaki.","Berat badan dan gaya normal.","Gaya dorong otot dan gaya gesek.","Gaya gravitasi dan gaya otot."],"correct_answer":"0","explanation":"Kaki mendorong tanah ke belakang (aksi), tanah mendorong kaki ke depan (reaksi). Keduanya bekerja pada benda berbeda."},{"id":"q4","question_type":"essay","question_text":"Sebutkan satu contoh Hukum I Newton dalam kehidupan sehari-hari, lalu jelaskan mengapa peristiwa tersebut termasuk inersia.","options":[],"correct_answer":"","explanation":"Contoh: penumpang terdorong ke depan saat bus mengerem. Tubuh masih mempertahankan kecepatan geraknya, sehingga cenderung terus bergerak ke depan."},{"id":"q5","question_type":"number","question_text":"Balok bermassa 10 kg berada di lantai dengan koefisien gesek kinetik 0,2 dan g = 10 m/s². Berapa besar gaya gesek kinetiknya? (N)","options":[],"correct_answer":"20","explanation":"f = μ · m · g = 0,2 × 10 × 10 = 20 N."},{"id":"q6","question_type":"multiple_choice","question_text":"Jika resultan gaya pada suatu benda bernilai nol, maka …","options":["Benda pasti dalam keadaan diam.","Benda diam atau bergerak dengan kecepatan konstan.","Benda pasti mengalami percepatan.","Massa benda berubah menjadi nol."],"correct_answer":"1","explanation":"Resultan gaya nol tidak selalu berarti diam. Benda bisa bergerak lurus dengan kecepatan konstan."}]$physics$::jsonb,
+  '2026-11-09T09:00:00.000Z'::timestamptz
+),
+(
+  $physics$quiz-newton-2$physics$,
+  $physics$mat-newton-2$physics$,
+  $physics$Latihan Hukum II Newton$physics$,
+  $physics$Latihan perhitungan resultan gaya, percepatan, dan pengaruh gaya gesek. Siapkan kalkulator dan kertas coret-coret.$physics$,
+  $physics$[{"id":"q1","question_type":"multiple_choice","question_text":"Rumus Hukum II Newton yang benar adalah …","options":["ΣF = m / a","ΣF = m · a","ΣF = a / m","ΣF = m + a"],"correct_answer":"1","explanation":"Resultan gaya berbanding lurus dengan massa dan percepatan: ΣF = m · a."},{"id":"q2","question_type":"number","question_text":"Sebuah benda bermassa 6 kg mengalami resultan gaya 30 N. Berapa percepatannya? (m/s²)","options":[],"correct_answer":"5","explanation":"a = ΣF / m = 30 / 6 = 5 m/s²."},{"id":"q3","question_type":"number","question_text":"Benda bermassa 2 kg bergerak dengan percepatan 3 m/s². Berapa resultan gaya yang bekerja? (N)","options":[],"correct_answer":"6","explanation":"ΣF = m · a = 2 × 3 = 6 N."},{"id":"q4","question_type":"number","question_text":"Balok 4 kg didorong dengan gaya 24 N pada lantai dengan μ = 0,25 dan g = 10 m/s². Berapa percepatan balok? (m/s²)","options":[],"correct_answer":"3.5","explanation":"Gaya gesek = 0,25 × 4 × 10 = 10 N. Resultan gaya = 24 − 10 = 14 N. a = 14 / 4 = 3,5 m/s²."},{"id":"q5","question_type":"essay","question_text":"Jelaskan perbedaan antara massa dan berat, serta sebutkan satuannya.","options":[],"correct_answer":"","explanation":"Massa adalah ukuran jumlah materi/kelembaman dengan satuan kg dan nilainya tetap. Berat adalah gaya gravitasi yang bekerja pada benda, dirumuskan w = m · g, dengan satuan newton (N) dan bergantung pada percepatan gravitasi."}]$physics$::jsonb,
+  '2026-11-09T09:20:00.000Z'::timestamptz
+)
+on conflict (id) do update set
+  material_id = excluded.material_id,
+  title = excluded.title,
+  description = excluded.description,
+  questions = excluded.questions;

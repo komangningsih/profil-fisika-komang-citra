@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from 'react'
 import { HashRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
 import { ArrowLeft, Compass, Home, SearchX } from 'lucide-react'
 import { ThemeProvider } from './lib/theme'
+import { AuthProvider } from './lib/auth'
 import { ContentProvider } from './lib/content'
 import Background from './components/Background'
 import Navbar from './components/Navbar'
@@ -96,7 +97,8 @@ function NotFound() {
 export default function App() {
   return (
     <ThemeProvider>
-      <ContentProvider>
+      <AuthProvider>
+        <ContentProvider>
         <HashRouter>
           <RouteEffects />
           <Background />
@@ -121,6 +123,7 @@ export default function App() {
           </div>
         </HashRouter>
       </ContentProvider>
+      </AuthProvider>
     </ThemeProvider>
   )
 }

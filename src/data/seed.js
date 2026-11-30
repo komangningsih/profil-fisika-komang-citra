@@ -1,5 +1,6 @@
-// Konten awal portal. Semua data ini disimpan ke localStorage pada kunjungan pertama
-// sehingga guru dapat mengubahnya lewat halaman Studio Konten tanpa menyentuh kode.
+// Konten awal portal. Saat Supabase belum dikonfigurasi, data ini tersimpan ke
+// localStorage (mode demo); saat Supabase aktif, data ini diunggah ke tabel
+// PostgreSQL melalui Studio ("Muat data contoh") atau supabase/seed.sql.
 
 export const initialMaterials = [
   {

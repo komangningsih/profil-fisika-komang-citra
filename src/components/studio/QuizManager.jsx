@@ -6,6 +6,7 @@ import {
   ClipboardCheck,
   Eye,
   ListChecks,
+  Loader2,
   Pencil,
   Plus,
   Save,
@@ -51,6 +52,7 @@ export default function QuizManager({ notify }) {
   const [editingId, setEditingId] = useState('')
   const [mode, setMode] = useState('write')
   const [confirm, setConfirm] = useState(null)
+  const [busy, setBusy] = useState(false)
 
   const selected = editingId ? quizzes.find((quiz) => quiz.id === editingId) : null
   const linkedMaterial = getMaterialById(draft.material_id)
@@ -161,29 +163,36 @@ export default function QuizManager({ notify }) {
     return ''
   }
 
-  const save = () => {
+  const save = async () => {
     const error = validate()
     if (error) {
       notify('error', error)
       return
     }
-    saveQuiz({
-      ...draft,
-      id: editingId,
-      material_id: draft.material_id || '',
-      title: draft.title.trim(),
-      description: draft.description || '',
-      questions: draft.questions.map((question) => ({
-        ...question,
-        question_text: question.question_text.trim(),
-        options:
-          question.question_type === 'multiple_choice'
-            ? (question.options || []).map((option) => option.trim())
-            : [],
-      })),
-    })
-    notify('success', editingId ? 'Perubahan kuis berhasil disimpan.' : 'Kuis baru berhasil dibuat.')
-    startNew()
+    setBusy(true)
+    try {
+      await saveQuiz({
+        ...draft,
+        id: editingId,
+        material_id: draft.material_id || '',
+        title: draft.title.trim(),
+        description: draft.description || '',
+        questions: draft.questions.map((question) => ({
+          ...question,
+          question_text: question.question_text.trim(),
+          options:
+            question.question_type === 'multiple_choice'
+              ? (question.options || []).map((option) => option.trim())
+              : [],
+        })),
+      })
+      notify('success', editingId ? 'Perubahan kuis berhasil disimpan.' : 'Kuis baru berhasil dibuat.')
+      startNew()
+    } catch (saveError) {
+      notify('error', saveError.message || 'Gagal menyimpan kuis.')
+    } finally {
+      setBusy(false)
+    }
   }
 
   const requestDelete = (quiz) => {
@@ -191,10 +200,14 @@ export default function QuizManager({ notify }) {
       title: 'Hapus kuis ini?',
       description: `"${quiz.title}" beserta respons yang tersimpan untuk kuis ini akan dihapus.`,
       confirmLabel: 'Hapus kuis',
-      action: () => {
-        deleteQuiz(quiz.id)
-        if (editingId === quiz.id) startNew()
-        notify('success', 'Kuis berhasil dihapus.')
+      action: async () => {
+        try {
+          await deleteQuiz(quiz.id)
+          if (editingId === quiz.id) startNew()
+          notify('success', 'Kuis berhasil dihapus.')
+        } catch (deleteError) {
+          notify('error', deleteError.message || 'Gagal menghapus kuis.')
+        }
       },
     })
   }
@@ -434,8 +447,12 @@ export default function QuizManager({ notify }) {
                 <X className="h-3.5 w-3.5" />
                 Bersihkan
               </button>
-              <button type="button" className="btn btn-primary btn-sm" onClick={save}>
-                <Save className="h-3.5 w-3.5" />
+              <button type="button" className="btn btn-primary btn-sm" onClick={save} disabled={busy}>
+                {busy ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  <Save className="h-3.5 w-3.5" />
+                )}
                 {editingId ? 'Simpan perubahan' : 'Simpan kuis'}
               </button>
             </div>

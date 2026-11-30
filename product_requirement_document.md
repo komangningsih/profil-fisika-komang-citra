@@ -64,78 +64,65 @@ Platform ini mencakup personal branding, penyampaian materi (diawali dengan Huku
 * **Formula Rendering:** **KaTeX** atau **MathJax** untuk menampilkan rumus fisika.
 
 ### Back-End & Database
-* **Runtime / Framework:** **Node.js (Express.js)**
-* **Database:** **MySQL**
-  * Memilih MySQL untuk keandalan penyimpanan data terstruktur seperti akun pengguna, materi pembelajaran, struktur kuis, dan respon siswa.
+* **Backend as a Service:** **Supabase** (PostgreSQL + Auth + Row Level Security)
+  * Memilih PostgreSQL untuk keandalan penyimpanan data terstruktur seperti akun pengguna, materi pembelajaran, struktur kuis, dan respon siswa — tanpa perlu memelihara server Express sendiri.
+  * Frontend React memanggil Supabase secara langsung melalui `@supabase/supabase-js`; hak akses dikendalikan kebijakan RLS (publik hanya membaca materi/kuis, siswa anonim hanya mengirim respons, guru memegang kontrol penuh).
 
 ---
 
-## 4. Perancangan Skema Database (MySQL)
+## 4. Perancangan Skema Database (PostgreSQL / Supabase)
+
+Implementasi lengkap (tabel, trigger, dan RLS) tersedia di `supabase/schema.sql`.
 
 ```sql
--- 1. Tabel User (Admin / Guru)
-CREATE TABLE users (
-    user_id INT AUTO_INCREMENT PRIMARY KEY,
-    username VARCHAR(50) NOT NULL UNIQUE,
-    password_hash VARCHAR(255) NOT NULL,
-    full_name VARCHAR(100) NOT NULL,
-    role ENUM('admin', 'student') DEFAULT 'student',
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+-- 1. Profil Guru / Siswa (mirror auth.users)
+create table public.profiles (
+    id uuid primary key references auth.users (id) on delete cascade,
+    email text,
+    full_name text,
+    role text not null default 'student' check (role in ('teacher', 'student')),
+    created_at timestamptz not null default now()
 );
 
--- 2. Tabel Pengaturan Tema & Background
-CREATE TABLE user_preferences (
-    preference_id INT AUTO_INCREMENT PRIMARY KEY,
-    user_id INT,
-    theme_mode VARCHAR(20) DEFAULT 'dark',
-    background_style VARCHAR(50) DEFAULT 'cosmic',
-    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+-- 2. Materi Fisika Dinamis
+create table public.materials (
+    id text primary key,
+    title text not null,
+    slug text not null unique,
+    category text not null default 'Mekanika',
+    content_markdown text not null default '',
+    read_minutes integer not null default 5,
+    display_order integer not null default 99,
+    simulation_type text,
+    created_at timestamptz not null default now(),
+    updated_at timestamptz not null default now()
 );
 
--- 3. Tabel Materi Fisika Dinamis
-CREATE TABLE physics_materials (
-    material_id INT AUTO_INCREMENT PRIMARY KEY,
-    title VARCHAR(150) NOT NULL,
-    slug VARCHAR(150) NOT NULL UNIQUE,
-    category VARCHAR(50) DEFAULT 'Mekanika',
-    content_markdown TEXT NOT NULL,
-    simulation_type VARCHAR(50) NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+-- 3. Kuis (pertanyaan disimpan sebagai jsonb, mirip Google Form)
+create table public.quizzes (
+    id text primary key,
+    material_id text references public.materials (id) on delete set null,
+    title text not null,
+    description text not null default '',
+    questions jsonb not null default '[]'::jsonb,
+    created_at timestamptz not null default now()
 );
 
--- 4. Tabel Form / Kuis (Mirip Google Form)
-CREATE TABLE quiz_forms (
-    form_id INT AUTO_INCREMENT PRIMARY KEY,
-    material_id INT NULL,
-    title VARCHAR(150) NOT NULL,
-    description TEXT,
-    created_by INT,
-    FOREIGN KEY (material_id) REFERENCES physics_materials(material_id) ON DELETE SET NULL,
-    FOREIGN KEY (created_by) REFERENCES users(user_id)
-);
-
--- 5. Tabel Pertanyaan Kuis
-CREATE TABLE quiz_questions (
-    question_id INT AUTO_INCREMENT PRIMARY KEY,
-    form_id INT NOT NULL,
-    question_text TEXT NOT NULL,
-    question_type ENUM('multiple_choice', 'essay', 'number') NOT NULL,
-    options_json JSON NULL,
-    correct_answer VARCHAR(255) NULL,
-    FOREIGN KEY (form_id) REFERENCES quiz_forms(form_id) ON DELETE CASCADE
-);
-
--- 6. Tabel Jawaban Siswa
-CREATE TABLE form_responses (
-    response_id INT AUTO_INCREMENT PRIMARY KEY,
-    form_id INT NOT NULL,
-    student_name VARCHAR(100) NOT NULL,
-    answers_json JSON NOT NULL,
-    submitted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (form_id) REFERENCES quiz_forms(form_id) ON DELETE CASCADE
+-- 4. Jawaban Siswa (answers disimpan sebagai jsonb)
+create table public.responses (
+    id text primary key,
+    quiz_id text references public.quizzes (id) on delete cascade,
+    quiz_title text not null default '',
+    student_name text not null,
+    answers jsonb not null default '{}'::jsonb,
+    correct integer not null default 0,
+    total integer not null default 0,
+    percent integer not null default 0,
+    submitted_at timestamptz not null default now()
 );
 ```
+
+Tema dan latar (preferensi tampilan) tetap disimpan di `localStorage` browser masing-masing pengunjung sehingga situs publik tidak memerlukan login.
 
 ---
 
@@ -150,9 +137,9 @@ CREATE TABLE form_responses (
    * Integrasikan KaTeX untuk rendering LaTeX pada materi Hukum I, II, dan III Newton.
    * Kembangkan kanvas simulasi fisika menggunakan Matter.js / Canvas API dengan slider kontrol gaya, massa, dan gesekan secara *real-time*.
 
-3. **Fase 3: Integration Back-End & Database MySQL**
-   * Buat server Express.js dan koneksikan ke database MySQL.
-   * Buat REST API untuk Autentikasi Admin, CRUD Materi, dan CRUD Form Kuis.
+3. **Fase 3: Integrasi Supabase (PostgreSQL + Auth)**
+   * Jalankan `supabase/schema.sql` (tabel, trigger, dan kebijakan RLS) pada project Supabase.
+   * Autentikasi guru memakai Supabase Auth email + password; peran `teacher` diberikan pada tabel `profiles`.
 
 4. **Fase 4: Antarmuka Form Builder (Google Form Analogy)**
    * Bangun antarmuka Dashboard Guru untuk membuat materi baru dan menyusun kuis interaktif secara dinamis dari halaman web.

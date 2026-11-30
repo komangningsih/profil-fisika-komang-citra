@@ -6,6 +6,7 @@ import {
   Eye,
   FileText,
   FlaskConical,
+  Loader2,
   Pencil,
   Plus,
   Save,
@@ -30,6 +31,7 @@ export default function MaterialManager({ notify }) {
   const [editingId, setEditingId] = useState('')
   const [mode, setMode] = useState('write')
   const [confirm, setConfirm] = useState(null)
+  const [busy, setBusy] = useState(false)
 
   const sorted = [...materials].sort((a, b) => (a.order ?? 99) - (b.order ?? 99))
   const categories = Array.from(new Set(sorted.map((material) => material.category).filter(Boolean)))
@@ -52,7 +54,7 @@ export default function MaterialManager({ notify }) {
     setDraft((prev) => ({ ...prev, [field]: event.target.value }))
   }
 
-  const save = () => {
+  const save = async () => {
     if (!draft.title.trim()) {
       notify('error', 'Judul materi wajib diisi.')
       return
@@ -61,15 +63,22 @@ export default function MaterialManager({ notify }) {
       notify('error', 'Isi materi belum ditulis.')
       return
     }
-    saveMaterial({
-      ...draft,
-      id: editingId,
-      slug: draft.slug || draft.title,
-      excerpt: draft.excerpt?.trim() || excerptFromMarkdown(draft.content_markdown, 160),
-      order: Number(draft.order) || materials.length + 1,
-    })
-    notify('success', editingId ? 'Perubahan materi berhasil disimpan.' : 'Materi baru berhasil dipublikasikan.')
-    startNew()
+    setBusy(true)
+    try {
+      await saveMaterial({
+        ...draft,
+        id: editingId,
+        slug: draft.slug || draft.title,
+        excerpt: draft.excerpt?.trim() || excerptFromMarkdown(draft.content_markdown, 160),
+        order: Number(draft.order) || materials.length + 1,
+      })
+      notify('success', editingId ? 'Perubahan materi berhasil disimpan.' : 'Materi baru berhasil dipublikasikan.')
+      startNew()
+    } catch (error) {
+      notify('error', error.message || 'Gagal menyimpan materi.')
+    } finally {
+      setBusy(false)
+    }
   }
 
   const requestDelete = (material) => {
@@ -77,10 +86,14 @@ export default function MaterialManager({ notify }) {
       title: 'Hapus materi ini?',
       description: `"${material.title}" akan dihapus. Kuis yang tertaut tidak ikut terhapus, tetapi tautan materinya akan dilepas.`,
       confirmLabel: 'Hapus materi',
-      action: () => {
-        deleteMaterial(material.id)
-        if (editingId === material.id) startNew()
-        notify('success', 'Materi berhasil dihapus.')
+      action: async () => {
+        try {
+          await deleteMaterial(material.id)
+          if (editingId === material.id) startNew()
+          notify('success', 'Materi berhasil dihapus.')
+        } catch (error) {
+          notify('error', error.message || 'Gagal menghapus materi.')
+        }
       },
     })
   }
@@ -387,8 +400,12 @@ export default function MaterialManager({ notify }) {
                 <X className="h-3.5 w-3.5" />
                 Bersihkan
               </button>
-              <button type="button" className="btn btn-primary btn-sm" onClick={save}>
-                <Save className="h-3.5 w-3.5" />
+              <button type="button" className="btn btn-primary btn-sm" onClick={save} disabled={busy}>
+                {busy ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  <Save className="h-3.5 w-3.5" />
+                )}
                 {editingId ? 'Simpan perubahan' : 'Publikasikan materi'}
               </button>
             </div>

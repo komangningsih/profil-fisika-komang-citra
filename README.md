@@ -1,6 +1,6 @@
 # Fisika by Komang Citra
 
-Web profil guru Fisika sekaligus portal pembelajaran interaktif untuk siswa SMA. Dibangun sebagai **frontend-only** berdasarkan `product_requirement_document.md`.
+Web profil guru Fisika sekaligus portal pembelajaran interaktif untuk siswa SMA. Dibangun dengan React + Vite dan terhubung ke **Supabase (PostgreSQL)** untuk penyimpanan konten, respons kuis, dan autentikasi guru. Tanpa Supabase, aplikasi tetap berjalan sebagai demo lokal berbasis `localStorage`.
 
 ## Fitur
 
@@ -8,7 +8,7 @@ Web profil guru Fisika sekaligus portal pembelajaran interaktif untuk siswa SMA.
 - **Materi Hukum Newton** — Hukum I, II, dan III Newton dengan Markdown, LaTeX/KaTeX, contoh soal, dan pembahasan.
 - **Lab virtual** — simulasi canvas Hukum II Newton dengan slider massa, gaya dorong, dan koefisien gesek; vektor gaya, grafik v–t, kontrol Play/Pause/Reset, serta preset percobaan.
 - **Kuis interaktif** — pilihan ganda, isian singkat, dan uraian; penilaian otomatis, pembahasan, dan penyimpanan respons.
-- **Studio konten** — pembuat materi dan kuis bergaya Google Forms dengan pratinjau sebelum publikasi.
+- **Studio konten** — pembuat materi dan kuis bergaya Google Forms dengan pratinjau sebelum publikasi; dilindungi login guru (email + password) via Supabase Auth.
 - **Tema** — mode terang/gelap dan tiga latar (Cosmic Space, Minimalist Lab, Gradient Physics Blue/Aurora), tersimpan di `localStorage`.
 - **Responsif** — layout diuji dari 320 px hingga desktop.
 
@@ -17,6 +17,7 @@ Web profil guru Fisika sekaligus portal pembelajaran interaktif untuk siswa SMA.
 - React 19 + Vite 8
 - Tailwind CSS v4
 - React Router (`HashRouter`) untuk hosting statis
+- **Supabase** (`@supabase/supabase-js`) — PostgreSQL, Auth, dan Row Level Security
 - KaTeX melalui `react-markdown` + `remark-math` + `rehype-katex`
 - Lucide React untuk ikon
 - Canvas API untuk simulasi fisika
@@ -57,16 +58,59 @@ Untuk mengganti foto, timpa `public/profil.jpg` atau letakkan file baru di `publ
 
 ### Materi dan kuis awal
 
-Konten contoh berada di `src/data/seed.js`. Konten yang dibuat atau diubah lewat Studio disimpan di browser.
+Konten contoh berada di `src/data/seed.js`. Saat Supabase aktif, konten disimpan di tabel PostgreSQL; jika tabel masih kosong, aplikasi menampilkan data contoh sebagai pratinjau dan Studio dapat memuatnya ke database dengan tombol **Muat data contoh**.
 
-## Penyimpanan data (frontend-only)
+## Supabase (PostgreSQL + Auth)
 
-| Kunci `localStorage` | Isi |
-| --- | --- |
-| `kcn.theme.v1` | Mode tema dan latar pilihan |
-| `kcn.content.v1` | Materi, kuis, dan respons siswa |
+Aplikasi membaca dua variabel lingkungan:
 
-Tidak ada server, autentikasi, atau database pada tahap ini. Data hanya tersimpan pada perangkat/browser yang sama. Gunakan tombol **Reset data contoh** di halaman Studio untuk mengembalikan konten ke data awal.
+```bash
+# Salin .env.example menjadi .env.local, lalu isi:
+VITE_SUPABASE_URL=https://your-project-ref.supabase.co
+VITE_SUPABASE_ANON_KEY=your-anon-public-key
+```
+
+Jika salah satu tidak diisi, aplikasi otomatis memakai **mode demo lokal**: materi/kuis/respons disimpan di `localStorage` browser dan Studio terbuka tanpa login.
+
+### Setup database
+
+1. Buat project di [supabase.com](https://supabase.com).
+2. Buka **SQL Editor**, jalankan seluruh isi `supabase/schema.sql` (tabel `profiles`, `materials`, `quizzes`, `responses`, trigger, dan kebijakan RLS).
+3. Jalankan `supabase/seed.sql` untuk memuat data contoh — atau gunakan tombol **Muat data contoh** di Studio setelah login.
+
+### Membuat akun guru
+
+1. Supabase Dashboard → **Authentication → Users → Add user**, isi email dan password (pilih *Auto Confirm User*).
+2. SQL Editor — jadikan guru:
+
+```sql
+update public.profiles
+set role = 'teacher'
+where email = 'email-guru@contoh.sch.id';
+```
+
+3. Masuk lewat `/studio` di situs web menggunakan email + password tersebut.
+
+### Keamanan (RLS)
+
+| Tabel | Publik/anon | Guru (`role = 'teacher'`) |
+| --- | --- | --- |
+| `materials` | hanya baca | baca, tulis, hapus |
+| `quizzes` | hanya baca | baca, tulis, hapus |
+| `responses` | hanya kirim jawaban | baca, hapus |
+| `profiles` | — | baca profil sendiri & semua profil |
+
+Anon key hanya digunakan di sisi klien; seluruh hak akses dikendalikan kebijakan RLS, bukan key.
+
+### Regenerasi seed SQL
+
+Jika konten contoh di `src/data/seed.js` diubah, jalankan:
+
+```bash
+npm run seed:sql
+```
+
+untuk menulis ulang `supabase/seed.sql`.
 
 ## Rute
 
@@ -87,5 +131,5 @@ Tidak ada server, autentikasi, atau database pada tahap ini. Data hanya tersimpa
 
 ## Catatan
 
-- Studio konten adalah demo lokal tanpa login; autentikasi guru dan database MySQL direncanakan pada tahap backend.
+- Saat Supabase belum dikonfigurasi, Studio berjalan sebagai demo lokal tanpa login; saat Supabase aktif, `/studio` wajib login guru dan menulis langsung ke PostgreSQL.
 - Animasi dan efek latar otomatis dikurangi saat pengguna mengaktifkan `prefers-reduced-motion`.

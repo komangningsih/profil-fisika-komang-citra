@@ -23,9 +23,10 @@ const typeLabels = {
 }
 
 export default function ResponsesManager({ notify }) {
-  const { responses, getQuizById, clearResponses } = useContent()
+  const { responses, getQuizById, clearResponses, isRemote } = useContent()
   const [query, setQuery] = useState('')
   const [confirm, setConfirm] = useState(false)
+  const [clearing, setClearing] = useState(false)
 
   const filtered = useMemo(() => {
     const search = query.trim().toLowerCase()
@@ -67,8 +68,8 @@ export default function ResponsesManager({ notify }) {
               Respons siswa
             </h2>
             <p className="text-[10px] text-[var(--text-muted)]">
-              {responses.length} respons tersimpan di browser ini. Data ini adalah demo penyimpanan
-              lokal; pada Fase 3 akan dipindahkan ke MySQL.
+              {responses.length} respons tersimpan{' '}
+              {isRemote ? 'di database Supabase.' : 'di browser ini (mode demo lokal).'}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
@@ -265,13 +266,24 @@ export default function ResponsesManager({ notify }) {
       <ConfirmDialog
         open={confirm}
         title="Hapus semua respons?"
-        description="Seluruh jawaban siswa yang tersimpan di browser ini akan dihapus permanen. Materi dan kuis tidak terpengaruh."
-        confirmLabel="Hapus semua respons"
+        description={
+          isRemote
+            ? 'Seluruh jawaban siswa akan dihapus permanen dari database Supabase. Materi dan kuis tidak terpengaruh.'
+            : 'Seluruh jawaban siswa yang tersimpan di browser ini akan dihapus permanen. Materi dan kuis tidak terpengaruh.'
+        }
+        confirmLabel={clearing ? 'Menghapus…' : 'Hapus semua respons'}
         onCancel={() => setConfirm(false)}
-        onConfirm={() => {
-          clearResponses()
+        onConfirm={async () => {
           setConfirm(false)
-          notify('success', 'Semua respons telah dihapus.')
+          setClearing(true)
+          try {
+            await clearResponses()
+            notify('success', 'Semua respons telah dihapus.')
+          } catch (error) {
+            notify('error', error.message || 'Gagal menghapus respons.')
+          } finally {
+            setClearing(false)
+          }
         }}
       />
     </>

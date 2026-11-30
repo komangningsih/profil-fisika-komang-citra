@@ -1,21 +1,30 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
+  AlertTriangle,
+  CheckCircle2,
   ClipboardCheck,
+  CloudOff,
+  Database,
   ExternalLink,
   FileText,
   Inbox,
   Info,
   ListChecks,
+  Loader2,
+  LogOut,
   RotateCcw,
   Shield,
+  ShieldAlert,
   Sparkles,
 } from 'lucide-react'
 import { useContent } from '../lib/content'
+import { useAuth } from '../lib/auth'
 import { cn, formatNumber } from '../lib/utils'
 import MaterialManager from '../components/studio/MaterialManager'
 import QuizManager from '../components/studio/QuizManager'
 import ResponsesManager from '../components/studio/ResponsesManager'
+import StudioAuth from '../components/studio/StudioAuth'
 import ConfirmDialog from '../components/studio/ConfirmDialog'
 import Toast from '../components/studio/Toast'
 
@@ -26,10 +35,15 @@ const tabs = [
 ]
 
 export default function Studio() {
-  const { materials, quizzes, responses, resetContent } = useContent()
+  const auth = useAuth()
+  const { materials, quizzes, responses, resetContent, status, syncError, needsSeed, reload } =
+    useContent()
   const [tab, setTab] = useState('materi')
   const [toast, setToast] = useState(null)
   const [resetOpen, setResetOpen] = useState(false)
+  const [resetting, setResetting] = useState(false)
+
+  const { isRemote, user, isTeacher, loading: authLoading, signOut } = auth
 
   const questionCount = useMemo(
     () => quizzes.reduce((total, quiz) => total + (quiz.questions?.length || 0), 0),
@@ -43,6 +57,77 @@ export default function Studio() {
   }, [toast])
 
   const notify = (type, message) => setToast({ type, message })
+
+  const runReset = async () => {
+    setResetting(true)
+    try {
+      await resetContent()
+      setResetOpen(false)
+      notify('success', 'Data contoh berhasil dimuat ulang.')
+    } catch (error) {
+      notify('error', error.message || 'Gagal memuat data contoh.')
+    } finally {
+      setResetting(false)
+    }
+  }
+
+  // ---------------------------------------------------------------
+  // Gerbang akses: Supabase aktif → wajib login guru
+  // ---------------------------------------------------------------
+  if (isRemote) {
+    if (authLoading || status === 'loading') {
+      return (
+        <section className="shell flex min-h-[68vh] items-center justify-center py-16">
+          <span className="inline-flex items-center gap-3 font-[var(--font-mono)] text-[10px] uppercase tracking-[0.18em] text-[var(--text-muted)]">
+            <span className="h-4 w-4 animate-spin rounded-full border-2 border-[var(--border-strong)] border-t-[var(--accent)]" />
+            Memeriksa sesi guru
+          </span>
+        </section>
+      )
+    }
+
+    if (!user) {
+      return (
+        <>
+          <StudioAuth />
+          <Toast toast={toast} onClose={() => setToast(null)} />
+        </>
+      )
+    }
+
+    if (!isTeacher) {
+      return (
+        <section className="shell flex min-h-[68vh] items-center py-12 md:py-16">
+          <div className="card relative mx-auto w-full max-w-md overflow-hidden p-6 text-center md:p-8">
+            <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl border border-[color-mix(in_srgb,var(--warning)_30%,var(--border))] bg-[color-mix(in_srgb,var(--warning)_8%,transparent)] text-[var(--warning)]">
+              <ShieldAlert className="h-6 w-6" />
+            </span>
+            <h1 className="h-display mt-4 text-[clamp(1.5rem,4vw,2rem)] text-[var(--text)]">
+              Akses terbatas untuk guru.
+            </h1>
+            <p className="mt-2 text-[12px] leading-relaxed text-[var(--text-muted)]">
+              Kamu masuk sebagai{' '}
+              <span className="font-semibold text-[var(--text-soft)]">{user.email}</span>, tetapi
+              akun ini belum memiliki peran <code className="font-mono">teacher</code>. Minta admin
+              menjalankan:
+            </p>
+            <pre className="mt-3 overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2.5 text-left font-[var(--font-mono)] text-[9.5px] leading-relaxed text-[var(--text-soft)]">
+{`update public.profiles\nset role = 'teacher'\nwhere email = '${user.email}';`}
+            </pre>
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm mt-5"
+              onClick={() => signOut()}
+            >
+              <LogOut className="h-3.5 w-3.5" />
+              Keluar
+            </button>
+          </div>
+          <Toast toast={toast} onClose={() => setToast(null)} />
+        </section>
+      )
+    }
+  }
 
   const stats = [
     {
@@ -79,6 +164,135 @@ export default function Studio() {
     },
   ]
 
+  // ---------------------------------------------------------------
+  // Banner status penyimpanan: lokal / Supabase siap / butuh seed / error
+  // ---------------------------------------------------------------
+  const storageChip = isRemote ? (
+    <span className="chip">
+      <Database className="h-3 w-3 text-[var(--success)]" />
+      Supabase PostgreSQL
+    </span>
+  ) : (
+    <span className="chip">
+      <Shield className="h-3 w-3 text-[var(--success)]" />
+      Mode demo lokal
+    </span>
+  )
+
+  let banner = null
+  if (isRemote && syncError) {
+    banner = {
+      tone: 'danger',
+      icon: CloudOff,
+      title: 'Tidak dapat terhubung ke Supabase.',
+      body: (
+        <>
+          {syncError} Portal menampilkan konten contoh sementara. Periksa{' '}
+          <code className="font-mono">VITE_SUPABASE_URL</code>,{' '}
+          <code className="font-mono">VITE_SUPABASE_ANON_KEY</code>, dan status project Supabase.
+        </>
+      ),
+      action: (
+        <button type="button" className="btn btn-secondary btn-sm shrink-0" onClick={() => reload()}>
+          <RotateCcw className="h-3.5 w-3.5" />
+          Coba lagi
+        </button>
+      ),
+    }
+  } else if (isRemote && needsSeed) {
+    banner = {
+      tone: 'warning',
+      icon: AlertTriangle,
+      title: 'Database masih kosong.',
+      body: (
+        <>
+          Tabel Supabase belum berisi materi. Portal menampilkan data contoh sebagai pratinjau —
+          muat data contoh ke database agar konten tersimpan permanen dan siswa dapat mengerjakan
+          kuis.
+        </>
+      ),
+      action: (
+        <button
+          type="button"
+          className="btn btn-secondary btn-sm shrink-0"
+          onClick={runReset}
+          disabled={resetting}
+        >
+          {resetting ? (
+            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+          ) : (
+            <Database className="h-3.5 w-3.5" />
+          )}
+          Muat data contoh
+        </button>
+      ),
+    }
+  } else if (isRemote) {
+    banner = {
+      tone: 'success',
+      icon: CheckCircle2,
+      title: 'Tersambung ke Supabase PostgreSQL.',
+      body: (
+        <>
+          Materi, kuis, dan respons siswa disimpan di database Supabase dan tersedia untuk semua
+          perangkat. Perubahan di Studio langsung dipublikasikan ke portal siswa.
+        </>
+      ),
+      action: (
+        <button
+          type="button"
+          className="btn btn-secondary btn-sm shrink-0"
+          onClick={() => setResetOpen(true)}
+        >
+          <RotateCcw className="h-3.5 w-3.5" />
+          Reset data contoh
+        </button>
+      ),
+    }
+  } else {
+    banner = {
+      tone: 'warning',
+      icon: Info,
+      title: 'Mode demo lokal tanpa server.',
+      body: (
+        <>
+          Semua materi, kuis, dan respons disimpan di{' '}
+          <code className="font-mono text-[var(--text-soft)]">localStorage</code> browser ini dan
+          hanya terlihat di perangkat yang sama. Untuk penyimpanan permanen multi-perangkat, isi{' '}
+          <code className="font-mono">VITE_SUPABASE_URL</code> dan{' '}
+          <code className="font-mono">VITE_SUPABASE_ANON_KEY</code> di{' '}
+          <code className="font-mono">.env.local</code> (lihat README).
+        </>
+      ),
+      action: (
+        <button
+          type="button"
+          className="btn btn-secondary btn-sm shrink-0"
+          onClick={() => setResetOpen(true)}
+        >
+          <RotateCcw className="h-3.5 w-3.5" />
+          Reset data contoh
+        </button>
+      ),
+    }
+  }
+
+  const bannerClass = {
+    danger:
+      'border-[color-mix(in_srgb,var(--danger)_24%,var(--border))] bg-[color-mix(in_srgb,var(--danger)_5%,transparent)]',
+    warning:
+      'border-[color-mix(in_srgb,var(--warning)_24%,var(--border))] bg-[color-mix(in_srgb,var(--warning)_5%,transparent)]',
+    success:
+      'border-[color-mix(in_srgb,var(--success)_24%,var(--border))] bg-[color-mix(in_srgb,var(--success)_5%,transparent)]',
+  }[banner.tone]
+
+  const bannerIconClass =
+    banner.tone === 'success'
+      ? 'text-[var(--success)]'
+      : banner.tone === 'danger'
+        ? 'text-[var(--danger)]'
+        : 'text-[var(--warning)]'
+
   return (
     <>
       <section className="relative overflow-hidden">
@@ -98,10 +312,7 @@ export default function Studio() {
                   <Sparkles className="h-3 w-3" />
                   Tanpa kode
                 </span>
-                <span className="chip">
-                  <Shield className="h-3 w-3 text-[var(--success)]" />
-                  Penyimpanan lokal
-                </span>
+                {storageChip}
                 <Link
                   to="/materi"
                   className="inline-flex items-center gap-1.5 text-[10.5px] font-semibold text-[var(--text-muted)] transition hover:gap-2.5 hover:text-[var(--accent)]"
@@ -139,28 +350,22 @@ export default function Studio() {
             </div>
           </div>
 
-          <div className="mt-7 flex flex-col gap-3 rounded-2xl border border-[color-mix(in_srgb,var(--warning)_24%,var(--border))] bg-[color-mix(in_srgb,var(--warning)_5%,transparent)] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+          <div
+            className={cn(
+              'mt-7 flex flex-col gap-3 rounded-2xl border px-4 py-3 sm:flex-row sm:items-center sm:justify-between',
+              bannerClass,
+            )}
+          >
             <div className="flex items-start gap-2.5">
-              <Info className="mt-0.5 h-4 w-4 shrink-0 text-[var(--warning)]" />
+              <banner.icon className={cn('mt-0.5 h-4 w-4 shrink-0', bannerIconClass)} />
               <div>
-                <p className="text-[11px] font-semibold text-[var(--text)]">
-                  Ini demo frontend tanpa login.
-                </p>
+                <p className="text-[11px] font-semibold text-[var(--text)]">{banner.title}</p>
                 <p className="mt-0.5 max-w-2xl text-[10px] leading-relaxed text-[var(--text-muted)]">
-                  Semua materi, kuis, dan respons disimpan di <code className="font-mono text-[var(--text-soft)]">localStorage</code>{' '}
-                  browser ini. Data tidak dikirim ke server dan hanya terlihat di perangkat yang sama.
-                  Autentikasi guru serta database MySQL akan ditambahkan pada tahap backend.
+                  {banner.body}
                 </p>
               </div>
             </div>
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm shrink-0"
-              onClick={() => setResetOpen(true)}
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              Reset data contoh
-            </button>
+            {banner.action}
           </div>
         </div>
       </section>
@@ -241,15 +446,15 @@ export default function Studio() {
 
       <ConfirmDialog
         open={resetOpen}
-        title="Kembalikan data contoh?"
-        description="Seluruh materi, kuis, dan respons yang pernah dibuat di browser ini akan dihapus, lalu diganti dengan konten awal Hukum Newton. Tindakan ini tidak dapat dibatalkan."
-        confirmLabel="Reset semua data"
+        title={isRemote ? 'Muat ulang data contoh ke database?' : 'Kembalikan data contoh?'}
+        description={
+          isRemote
+            ? 'Materi dan kuis contoh akan ditulis ke tabel Supabase (data yang sudah ada ditimpa), dan seluruh respons siswa akan dihapus. Tindakan ini tidak dapat dibatalkan.'
+            : 'Seluruh materi, kuis, dan respons yang pernah dibuat di browser ini akan dihapus, lalu diganti dengan konten awal Hukum Newton. Tindakan ini tidak dapat dibatalkan.'
+        }
+        confirmLabel={resetting ? 'Memproses…' : isRemote ? 'Muat ke database' : 'Reset semua data'}
         onCancel={() => setResetOpen(false)}
-        onConfirm={() => {
-          resetContent()
-          setResetOpen(false)
-          notify('success', 'Konten dikembalikan ke data contoh awal.')
-        }}
+        onConfirm={runReset}
       />
 
       <Toast toast={toast} onClose={() => setToast(null)} />
