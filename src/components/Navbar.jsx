@@ -199,7 +199,7 @@ export default function Navbar() {
                   <Sparkles className="h-[18px] w-[18px]" />
                   Studio Konten
                 </span>
-                <span className="chip chip-accent">Guru</span>
+                <span className="chip chip-accent">Admin</span>
               </NavLink>
             </nav>
 

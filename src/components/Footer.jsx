@@ -12,7 +12,7 @@ import { profile, site } from '../config'
 import { useContent } from '../lib/content'
 
 const quickLinks = [
-  { to: '/profil', label: 'Profil guru' },
+  { to: '/profil', label: 'Profil' },
   { to: '/materi', label: 'Materi fisika' },
   { to: '/simulasi', label: 'Laboratorium virtual' },
   { to: '/kuis', label: 'Kuis & latihan' },

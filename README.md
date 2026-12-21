@@ -1,10 +1,10 @@
 # Fisika by Komang Citra
 
-Web profil guru Fisika sekaligus portal pembelajaran interaktif untuk siswa SMA. Dibangun dengan React + Vite dan terhubung ke **Supabase (PostgreSQL)** untuk penyimpanan konten, respons kuis, dan autentikasi guru. Tanpa Supabase, aplikasi tetap berjalan sebagai demo lokal berbasis `localStorage`.
+Web profil mahasiswa Pendidikan Fisika sekaligus portal pembelajaran interaktif untuk siswa SMA. Dibangun dengan React + Vite dan terhubung ke **Supabase (PostgreSQL)** untuk penyimpanan konten, respons kuis, dan autentikasi admin. Tanpa Supabase, aplikasi tetap berjalan sebagai demo lokal berbasis `localStorage`.
 
 ## Fitur
 
-- **Profil guru** — perkenalan, filosofi mengajar, pengalaman, dan area fokus.
+- **Profil** — perkenalan, filosofi belajar, perjalanan kuliah, dan area fokus.
 - **Materi Hukum Newton** — Hukum I, II, dan III Newton dengan Markdown, LaTeX/KaTeX, contoh soal, dan pembahasan.
 - **Lab virtual** — simulasi canvas Hukum II Newton dengan slider massa, gaya dorong, dan koefisien gesek; vektor gaya, grafik v–t, kontrol Play/Pause/Reset, serta preset percobaan.
 - **Kuis interaktif** — pilihan ganda, isian singkat, dan uraian; penilaian otomatis, pembahasan, dan penyimpanan respons.
@@ -117,13 +117,13 @@ untuk menulis ulang `supabase/seed.sql`.
 | Rute | Halaman |
 | --- | --- |
 | `/` | Beranda |
-| `/profil` | Profil guru |
+| `/profil` | Profil |
 | `/materi` | Daftar materi |
 | `/materi/:slug` | Detail materi |
 | `/simulasi` | Lab virtual |
 | `/kuis` | Daftar kuis |
 | `/kuis/:id` | Pengerjaan kuis |
-| `/studio` | Studio konten guru |
+| `/studio` | Studio konten (admin) |
 
 ## Deployment
 

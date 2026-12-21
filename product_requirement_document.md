@@ -1,7 +1,7 @@
 # Product Requirement Document (PRD)
 **Nama Proyek:** Web Profil Guru Fisika & Portal Pembelajaran Interaktif  
 **Target Pengguna:** Siswa SMA, Guru, dan Masyarakat Umum  
-**Penulis / Pemilik Proyek:** Komang Citra Ningsih, S.Pd. (Guru Mata Pelajaran Fisika SMA)  
+**Penulis / Pemilik Proyek:** Komang Citra Ningsih (Mahasiswa Pendidikan Fisika semester 5, Universitas Nurul Huda)  
 **Versi Dokumen:** 1.0  
 **Tanggal:** 9 November 2026  
 

@@ -2,26 +2,26 @@
 // Ganti `photo` dengan path foto, misalnya './profil.jpg' (letakkan foto di folder public).
 export const profile = {
   name: 'Komang Citra Ningsih',
-  fullName: 'Komang Citra Ningsih, S.Pd.',
+  fullName: 'Komang Citra Ningsih',
   shortName: 'Komang Citra',
-  role: 'Guru Fisika SMA',
+  role: 'Mahasiswa Pendidikan Fisika',
   tagline: 'Membuat fisika terasa masuk akal — satu eksperimen kecil setiap hari.',
   photo: './profil.jpg', // foto profil di folder public
   email: 'halo@komangcitra.id',
-  location: 'Bali, Indonesia',
-  availability: 'Terbuka untuk kolaborasi pembelajaran & literasi sains',
+  location: 'Indonesia',
+  availability: 'Terbuka untuk kolaborasi belajar & proyek media pembelajaran',
   intro:
-    'Saya percaya fisika bukan kumpulan rumus untuk dihafal, melainkan cara membaca dunia. Di ruang kelas dan laboratorium virtual ini, kita akan mengamati, mencoba, dan menemukan sendiri mengapa benda bergerak seperti yang kita lihat.',
+    'Saya percaya fisika bukan kumpulan rumus untuk dihafal, melainkan cara membaca dunia. Di portal ini, kita akan mengamati, mencoba, dan menemukan sendiri mengapa benda bergerak seperti yang kita lihat.',
   socials: {
     instagram: 'https://instagram.com/komangcitra',
     youtube: 'https://youtube.com/@komangcitra',
     linkedin: 'https://linkedin.com/in/komangcitra',
   },
   stats: [
-    { value: '8+', label: 'Tahun mengajar' },
+    { value: '5', label: 'Semester berjalan' },
     { value: '3', label: 'Modul interaktif' },
     { value: '60', label: 'FPS simulasi' },
-    { value: '100%', label: 'Berbasis eksperimen' },
+    { value: '100%', label: 'Gratis & terbuka' },
   ],
   philosophy: [
     {
@@ -39,49 +39,37 @@ export const profile = {
   ],
   timeline: [
     {
-      period: '2021 — sekarang',
-      title: 'Guru Fisika SMA',
-      text: 'Merancang pembelajaran fisika berbasis fenomena, eksperimen, dan simulasi digital. Mengembangkan modul ajar serta asesmen yang berpusat pada siswa.',
-      tag: 'Mengajar',
-    },
-    {
-      period: '2018 — 2021',
-      title: 'Pembina Karya Ilmiah & Olimpiade',
-      text: 'Mendampingi siswa menyusun penelitian sederhana dan mempersiapkan olimpiade sains. Fokus pada penalaran, bukan sekadar latihan soal.',
-      tag: 'Pembinaan',
-    },
-    {
-      period: '2016 — 2018',
-      title: 'Asisten Laboratorium Fisika',
-      text: 'Mengelola praktikum, menyusun panduan percobaan, dan membantu mahasiswa memahami pengukuran serta ketidakpastian.',
-      tag: 'Laboratorium',
-    },
-    {
-      period: '2012 — 2016',
-      title: 'S1 Pendidikan Fisika',
-      text: 'Menempuh studi pendidikan fisika dengan ketertarikan pada media pembelajaran dan visualisasi konsep abstrak.',
+      period: '2024 — sekarang',
+      title: 'S1 Pendidikan Fisika, Universitas Nurul Huda',
+      text: 'Mahasiswa semester 5 dengan ketertarikan pada media pembelajaran interaktif dan cara menggambarkan konsep fisika yang abstrak menjadi sesuatu yang terlihat nyata.',
       tag: 'Pendidikan',
+    },
+    {
+      period: 'Sekarang',
+      title: 'Portal Fisika Interaktif',
+      text: 'Membangun web profil dan portal belajar berisi materi Hukum Newton, lab virtual, serta kuis interaktif — wadah belajar mandiri sekaligus latihan mengemas materi.',
+      tag: 'Proyek',
     },
   ],
   focusAreas: [
-    {
-      title: 'Pembinaan Olimpiade',
-      text: 'Menemani siswa mengeksplorasi soal-soal non-rutin dan membangun strategi berpikir fisika.',
-      icon: 'trophy',
-    },
     {
       title: 'Media Ajar Digital',
       text: 'Mengembangkan simulasi, kuis, dan materi visual yang dapat diakses siswa kapan saja.',
       icon: 'laptop',
     },
     {
+      title: 'Eksperimen Sederhana',
+      text: 'Menyelidiki fenomena sehari-hari lewat percobaan sederhana untuk menghubungkan teori dengan pengalaman nyata.',
+      icon: 'flask',
+    },
+    {
       title: 'Literasi Sains',
-      text: 'Membiasakan siswa membaca data, mengevaluasi klaim, dan mengomunikasikan temuan.',
+      text: 'Membiasakan diri membaca data, mengevaluasi klaim, dan mengomunikasikan temuan.',
       icon: 'book',
     },
     {
-      title: 'Kolaborasi Guru',
-      text: 'Berbagi praktik baik pembelajaran fisika lewat komunitas dan pelatihan guru.',
+      title: 'Kolaborasi Belajar',
+      text: 'Terbuka berdiskusi dan belajar bersama teman mahasiswa maupun guru dalam membangun media ajar.',
       icon: 'users',
     },
   ],
@@ -90,7 +78,7 @@ export const profile = {
 export const site = {
   name: 'Fisika by Komang Citra',
   description:
-    'Web profil guru Fisika dan portal pembelajaran interaktif: materi Hukum Newton, simulasi virtual, serta kuis untuk siswa SMA.',
+    'Web profil mahasiswa Pendidikan Fisika dan portal pembelajaran interaktif: materi Hukum Newton, simulasi virtual, serta kuis untuk siswa SMA.',
   version: '1.0.0',
   year: 2026,
 }

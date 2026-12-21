@@ -446,7 +446,7 @@ export default function Home() {
                   </a>
                   <Link to="/profil" className="btn btn-secondary">
                     <GraduationCap className="h-4 w-4 text-[var(--accent)]" />
-                    Profil guru
+                    Profil
                   </Link>
                 </div>
               </div>

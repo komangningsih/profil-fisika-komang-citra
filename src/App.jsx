@@ -19,7 +19,7 @@ const Studio = lazy(() => import('./pages/Studio'))
 
 const titles = [
   { test: (path) => path === '/', title: 'Fisika by Komang Citra — Profil & Portal Belajar' },
-  { test: (path) => path === '/profil', title: 'Profil Guru — Fisika by Komang Citra' },
+  { test: (path) => path === '/profil', title: 'Profil — Fisika by Komang Citra' },
   { test: (path) => path.startsWith('/materi'), title: 'Materi Hukum Newton — Fisika by Komang Citra' },
   { test: (path) => path === '/simulasi', title: 'Lab Virtual — Fisika by Komang Citra' },
   { test: (path) => path.startsWith('/kuis'), title: 'Kuis Fisika — Fisika by Komang Citra' },

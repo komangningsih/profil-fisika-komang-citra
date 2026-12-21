@@ -6,6 +6,7 @@ import {
   BookOpen,
   CalendarDays,
   CheckCircle2,
+  FlaskConical,
   GraduationCap,
   Laptop,
   Mail,
@@ -27,6 +28,7 @@ const focusIcons = {
   laptop: Laptop,
   book: BookOpen,
   users: Users,
+  flask: FlaskConical,
 }
 
 export default function About() {
@@ -37,13 +39,13 @@ export default function About() {
           <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
             <div>
               <Reveal>
-                <span className="eyebrow">Profil guru</span>
+                <span className="eyebrow">Profil</span>
               </Reveal>
               <Reveal delay={1}>
                 <h1 className="h-display mt-4 text-[clamp(2.5rem,5.5vw,4rem)] text-[var(--text)]">
                   Halo, saya <span className="text-gradient">Citra</span>.
                   <br />
-                  Saya mengajar fisika.
+                  Saya belajar & membagikan fisika.
                 </h1>
               </Reveal>
               <Reveal delay={2}>
@@ -65,7 +67,7 @@ export default function About() {
                   </span>
                   <span className="chip">
                     <CalendarDays className="h-3 w-3 text-[var(--accent)]" />
-                    8+ tahun mengajar
+                    Semester 5 · Universitas Nurul Huda
                   </span>
                 </div>
               </Reveal>
@@ -165,21 +167,19 @@ export default function About() {
             <Reveal>
               <span className="eyebrow">Tentang saya</span>
               <h2 className="h-section mt-3 text-[var(--text)]">
-                Mengajar adalah menemani orang menemukan jawabannya sendiri.
+                Belajar fisika berarti menemukan jawabannya sendiri.
               </h2>
               <div className="mt-5 space-y-4 text-[13.5px] leading-[1.85] text-[var(--text-soft)]">
                 <p>
-                  Nama saya {profile.name}, guru fisika SMA yang percaya bahwa kelas terbaik bukanlah
-                  kelas yang paling sunyi, melainkan kelas yang penuh pertanyaan. Saya menikmati
-                  momen ketika seorang siswa berkata, “Oh, ternyata begitu maksudnya,” setelah
-                  mencoba sendiri sebuah percobaan.
+                  Nama saya {profile.name}, mahasiswa Pendidikan Fisika semester 5 di Universitas
+                  Nurul Huda. Saya percaya cara terbaik memahami fisika bukan dengan menghafal,
+                  melainkan dengan bertanya, mencoba, dan menemukan jawabannya sendiri.
                 </p>
                 <p>
-                  Latar belakang pendidikan fisika membuat saya mencintai ketelitian, tetapi
-                  pengalaman mengajar membuat saya sadar bahwa ketelitian harus berjalan bersama
-                  empati. Tidak semua siswa belajar dengan cara yang sama. Karena itu, saya
-                  menggabungkan cerita, visual, eksperimen sederhana, dan teknologi untuk membuka
-                  banyak pintu menuju konsep yang sama.
+                  Perjalanan kuliah mengajarkan saya bahwa ketelitian matematis dan empati harus
+                  berjalan bersama: tidak semua orang belajar dengan cara yang sama. Karena itu,
+                  saya menggabungkan cerita, visual, eksperimen sederhana, dan teknologi untuk
+                  membuka banyak pintu menuju konsep yang sama.
                 </p>
                 <p>
                   Portal ini adalah salah satu cara saya memperluas ruang kelas. Di sini, materi
@@ -200,7 +200,7 @@ export default function About() {
                 </div>
                 <div className="mt-5 grid gap-4">
                   {[
-                    { icon: GraduationCap, label: 'Pendidikan', value: 'S1 Pendidikan Fisika' },
+                    { icon: GraduationCap, label: 'Pendidikan', value: 'S1 Pendidikan Fisika — Universitas Nurul Huda, semester 5' },
                     { icon: BookOpen, label: 'Fokus', value: 'Mekanika & literasi sains' },
                     { icon: MapPin, label: 'Lokasi', value: profile.location },
                     { icon: Mail, label: 'Email', value: profile.email, href: `mailto:${profile.email}` },
@@ -251,7 +251,7 @@ export default function About() {
         <div className="shell">
           <Reveal>
             <SectionHeading
-              eyebrow="Filosofi mengajar"
+              eyebrow="Filosofi belajar"
               title="Tiga prinsip yang saya bawa ke setiap kelas."
               description="Bukan sekadar metode, tetapi cara memandang proses belajar fisika."
             />
@@ -281,15 +281,15 @@ export default function About() {
           <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
             <Reveal>
               <span className="eyebrow">Rekam jejak</span>
-              <h2 className="h-section mt-3 text-[var(--text)]">Perjalanan belajar & mengajar.</h2>
+              <h2 className="h-section mt-3 text-[var(--text)]">Perjalanan belajar.</h2>
               <p className="lede mt-4 max-w-md text-[14px]">
-                Setiap tahap membentuk cara saya memahami kelas: dari laboratorium, ruang pembinaan,
-                hingga media pembelajaran digital.
+                Dari bangku kuliah hingga membangun media pembelajaran digital — setiap tahap
+                membentuk cara saya memahami fisika.
               </p>
               <div className="mt-6 flex flex-wrap gap-2">
                 <span className="chip chip-accent">
-                  <Trophy className="h-3 w-3" />
-                  Pembinaan olimpiade
+                  <GraduationCap className="h-3 w-3" />
+                  Semester 5
                 </span>
                 <span className="chip chip-accent">
                   <Laptop className="h-3 w-3" />
@@ -325,8 +325,8 @@ export default function About() {
           <Reveal>
             <SectionHeading
               eyebrow="Area fokus"
-              title="Hal-hal yang saya rawat di luar jam pelajaran."
-              description="Pembelajaran fisika tidak berhenti di dalam kelas. Ada ruang untuk penelitian, literasi, dan berbagi praktik baik."
+              title="Hal-hal yang saya rawat di sela kuliah."
+              description="Belajar fisika tidak berhenti di ruang kuliah. Ada ruang untuk eksperimen, literasi, dan membangun media pembelajaran."
             />
           </Reveal>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -395,8 +395,8 @@ function ContactSection() {
               <span className="eyebrow">Kontak</span>
               <h2 className="h-section mt-3 text-[var(--text)]">Mari berbincang.</h2>
               <p className="lede mt-3 text-[13px]">
-                Saya senang menerima pertanyaan siswa, ide kolaborasi guru, atau undangan berbagi
-                praktik pembelajaran fisika.
+                Saya senang menerima pertanyaan seputar materi, ide kolaborasi belajar, atau saran
+                untuk mengembangkan media pembelajaran fisika.
               </p>
 
               <div className="mt-6 grid gap-3">
