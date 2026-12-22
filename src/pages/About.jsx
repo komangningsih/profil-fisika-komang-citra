@@ -74,10 +74,16 @@ export default function About() {
 
               <Reveal delay={4}>
                 <div className="mt-7 flex flex-wrap gap-2">
-                  <a href={`mailto:${profile.email}`} className="btn btn-primary">
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    onClick={() =>
+                      document.getElementById('kontak')?.scrollIntoView({ behavior: 'smooth' })
+                    }
+                  >
                     <Mail className="h-4 w-4" />
                     Hubungi saya
-                  </a>
+                  </button>
                   <Link to="/materi" className="btn btn-secondary">
                     <BookOpen className="h-4 w-4 text-[var(--accent)]" />
                     Lihat materi
@@ -85,8 +91,8 @@ export default function About() {
                   <div className="flex items-center gap-1.5">
                     {[
                       { href: profile.socials.instagram, name: 'instagram', label: 'Instagram' },
-                      { href: profile.socials.youtube, name: 'youtube', label: 'YouTube' },
-                      { href: profile.socials.linkedin, name: 'linkedin', label: 'LinkedIn' },
+                      { href: profile.socials.whatsapp, name: 'whatsapp', label: 'WhatsApp' },
+                      { href: profile.socials.email, name: 'email', label: 'Email' },
                     ].map((social) => {
                       return (
                         <a
@@ -401,7 +407,27 @@ function ContactSection() {
 
               <div className="mt-6 grid gap-3">
                 <a
-                  href={`mailto:${profile.email}`}
+                  href={profile.socials.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--surface-solid)_30%,transparent)] p-3 transition hover:border-[color-mix(in_srgb,var(--accent)_40%,var(--border))]"
+                >
+                  <span className="grid h-9 w-9 place-items-center rounded-xl bg-[color-mix(in_srgb,var(--success)_12%,transparent)] text-[var(--success)]">
+                    <SocialIcon name="whatsapp" className="h-4 w-4" />
+                  </span>
+                  <span>
+                    <span className="block text-[9px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
+                      WhatsApp
+                    </span>
+                    <span className="block text-[12px] font-medium text-[var(--text)]">
+                      0877-4958-2469
+                    </span>
+                  </span>
+                  <ArrowUpRight className="ml-auto h-3.5 w-3.5 text-[var(--text-muted)]" />
+                </a>
+
+                <a
+                  href={profile.socials.email}
                   className="flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--surface-solid)_30%,transparent)] p-3 transition hover:border-[color-mix(in_srgb,var(--accent)_40%,var(--border))]"
                 >
                   <span className="grid h-9 w-9 place-items-center rounded-xl bg-[color-mix(in_srgb,var(--accent)_10%,transparent)] text-[var(--accent)]">
@@ -418,8 +444,28 @@ function ContactSection() {
                   <ArrowUpRight className="ml-auto h-3.5 w-3.5 text-[var(--text-muted)]" />
                 </a>
 
-                <div className="flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--surface-solid)_30%,transparent)] p-3">
+                <a
+                  href={profile.socials.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--surface-solid)_30%,transparent)] p-3 transition hover:border-[color-mix(in_srgb,var(--accent)_40%,var(--border))]"
+                >
                   <span className="grid h-9 w-9 place-items-center rounded-xl bg-[color-mix(in_srgb,var(--accent-2)_10%,transparent)] text-[var(--accent-2)]">
+                    <SocialIcon name="instagram" className="h-4 w-4" />
+                  </span>
+                  <span>
+                    <span className="block text-[9px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
+                      Instagram
+                    </span>
+                    <span className="block text-[12px] font-medium text-[var(--text)]">
+                      @ngskm.citraaaa
+                    </span>
+                  </span>
+                  <ArrowUpRight className="ml-auto h-3.5 w-3.5 text-[var(--text-muted)]" />
+                </a>
+
+                <div className="flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--surface-solid)_30%,transparent)] p-3">
+                  <span className="grid h-9 w-9 place-items-center rounded-xl bg-[color-mix(in_srgb,var(--warning)_10%,transparent)] text-[var(--warning)]">
                     <MapPin className="h-4 w-4" />
                   </span>
                   <span>
@@ -436,8 +482,8 @@ function ContactSection() {
               <div className="mt-6 flex items-center gap-2">
                 {[
                   { href: profile.socials.instagram, name: 'instagram', label: 'Instagram' },
-                  { href: profile.socials.youtube, name: 'youtube', label: 'YouTube' },
-                  { href: profile.socials.linkedin, name: 'linkedin', label: 'LinkedIn' },
+                  { href: profile.socials.whatsapp, name: 'whatsapp', label: 'WhatsApp' },
+                  { href: profile.socials.email, name: 'email', label: 'Email' },
                 ].map((social) => {
                   return (
                     <a

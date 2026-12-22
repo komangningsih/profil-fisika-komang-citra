@@ -74,10 +74,16 @@ export default function Home() {
                     Mulai belajar
                     <ArrowRight className="h-4 w-4" />
                   </Link>
-                  <Link to="/simulasi" className="btn btn-secondary btn-lg">
+                  <a
+                    href="https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_all.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-secondary btn-lg"
+                  >
                     <FlaskConical className="h-4 w-4 text-[var(--accent)]" />
                     Coba lab virtual
-                  </Link>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
                 </div>
               </Reveal>
 

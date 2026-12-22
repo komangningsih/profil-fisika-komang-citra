@@ -7,15 +7,16 @@ export const profile = {
   role: 'Mahasiswa Pendidikan Fisika',
   tagline: 'Membuat fisika terasa masuk akal — satu eksperimen kecil setiap hari.',
   photo: './profil.jpg', // foto profil di folder public
-  email: 'halo@komangcitra.id',
+  email: 'komangcitraningsih@gmail.com',
+  whatsapp: '6287749582469', // format internasional tanpa tanda +
   location: 'Indonesia',
   availability: 'Terbuka untuk kolaborasi belajar & proyek media pembelajaran',
   intro:
     'Saya percaya fisika bukan kumpulan rumus untuk dihafal, melainkan cara membaca dunia. Di portal ini, kita akan mengamati, mencoba, dan menemukan sendiri mengapa benda bergerak seperti yang kita lihat.',
   socials: {
-    instagram: 'https://instagram.com/komangcitra',
-    youtube: 'https://youtube.com/@komangcitra',
-    linkedin: 'https://linkedin.com/in/komangcitra',
+    instagram: 'https://instagram.com/ngskm.citraaaa',
+    whatsapp: 'https://wa.me/6287749582469',
+    email: 'mailto:komangcitraningsih@gmail.com',
   },
   stats: [
     { value: '5', label: 'Semester berjalan' },

@@ -16,6 +16,7 @@ import {
 import Reveal from '../components/Reveal'
 import SectionHeading from '../components/SectionHeading'
 import ForceSimulator from '../components/ForceSimulator'
+import PhetLab from '../components/PhetLab'
 
 export default function Simulation() {
   return (
@@ -26,13 +27,17 @@ export default function Simulation() {
             <Reveal>
               <span className="eyebrow">Virtual physics lab</span>
               <h1 className="h-display mt-4 max-w-3xl text-[clamp(2.3rem,5vw,3.6rem)] text-[var(--text)]">
-                Laboratorium Hukum II Newton.
+                Laboratorium fisika lengkap.
                 <br />
                 <span className="text-gradient">Geser. Amati. Simpulkan.</span>
               </h1>
               <p className="lede mt-4 max-w-2xl text-[14px]">
-                Balok, lantai, gaya dorong, dan gesekan — semuanya bisa kamu atur. Vektor gaya,
-                kecepatan, percepatan, dan grafik v–t diperbarui secara real-time pada 60 FPS.
+                Dimulai dari lab Hukum II Newton buatan sendiri, lalu lanjut ke{' '}
+                <strong className="font-semibold text-[var(--text)]">
+                  38 simulasi PhET untuk seluruh topik fisika
+                </strong>{' '}
+                — mekanika, gelombang, optika, listrik-magnet, termodinamika, fluida, hingga fisika
+                modern.
               </p>
               <div className="mt-5 flex flex-wrap items-center gap-2">
                 <span className="chip chip-accent">
@@ -42,6 +47,10 @@ export default function Simulation() {
                 <span className="chip">
                   <Activity className="h-3 w-3 text-[var(--accent)]" />
                   Canvas API
+                </span>
+                <span className="chip">
+                  <FlaskConical className="h-3 w-3 text-[var(--accent-2)]" />
+                  38 simulasi PhET
                 </span>
                 <span className="chip">
                   <Wind className="h-3 w-3 text-[var(--force)]" />
@@ -84,6 +93,8 @@ export default function Simulation() {
           <ForceSimulator />
         </Reveal>
       </section>
+
+      <PhetLab />
 
       <section className="section-tight border-t border-[var(--border)]">
         <div className="shell">

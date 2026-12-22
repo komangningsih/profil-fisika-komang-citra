@@ -50,25 +50,20 @@ export default function Footer() {
                 <SocialIcon name="instagram" className="h-4 w-4" />
               </a>
               <a
-                href={profile.socials.youtube}
+                href={profile.socials.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="icon-btn h-9 w-9"
-                aria-label="YouTube"
+                aria-label="WhatsApp"
               >
-                <SocialIcon name="youtube" className="h-4 w-4" />
+                <SocialIcon name="whatsapp" className="h-4 w-4" />
               </a>
               <a
-                href={profile.socials.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={profile.socials.email}
                 className="icon-btn h-9 w-9"
-                aria-label="LinkedIn"
+                aria-label="Email"
               >
-                <SocialIcon name="linkedin" className="h-4 w-4" />
-              </a>
-              <a href={`mailto:${profile.email}`} className="icon-btn h-9 w-9" aria-label="Email">
-                <Mail className="h-4 w-4" />
+                <SocialIcon name="email" className="h-4 w-4" />
               </a>
             </div>
           </div>
